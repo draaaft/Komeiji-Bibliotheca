@@ -223,13 +223,19 @@ const pageTab: Required<Tab> = tab
 						</div>
 					</div>
 				</div>
+
+				<div class="standee" style={`--standee-image:url(${withBase('/koishi-standee.png')})`} aria-hidden="true"></div>
 			</main>
 		</div>
 
 		<div class="scrim"></div>
 
 		<script>
+			import { initStandee } from '../scripts/standee';
 			import { initTabs } from '../scripts/tabs';
+
+			const standee = document.querySelector<HTMLElement>('.standee');
+			if (standee && window.matchMedia('(min-width: 961px)').matches) initStandee(standee, 0.42);
 
 			(function () {
 				const root = document.documentElement;
