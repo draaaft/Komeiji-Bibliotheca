@@ -39,6 +39,7 @@ export function initStandee(box: HTMLElement, scale = 1): () => void {
 	box.style.transform = `scale(${scale})`;
 
 	const characterEl = box.querySelector<HTMLElement>('.standee-character')!;
+	const bedEl = box.querySelector<HTMLElement>('.standee-bed')!;
 	const canvas = box.querySelector<HTMLCanvasElement>('canvas')!;
 	const dpr = window.devicePixelRatio || 1;
 	canvas.width = WIDTH * dpr;
@@ -59,7 +60,8 @@ export function initStandee(box: HTMLElement, scale = 1): () => void {
 
 		ctx.clearRect(0, 0, WIDTH, HEIGHT);
 		ctx.save();
-		ctx.strokeStyle = 'currentColor';
+		// Canvas does not resolve currentColor, so the spring gets a fixed neutral gray.
+		ctx.strokeStyle = 'rgba(140, 140, 140, 0.35)';
 		ctx.lineWidth = 10;
 		ctx.beginPath();
 		ctx.translate(WIDTH / 2, 640);
@@ -135,12 +137,38 @@ export function initStandee(box: HTMLElement, scale = 1): () => void {
 	};
 	characterEl.addEventListener('pointerdown', onPointerDown);
 
+	// Toggle tab on the base: hides the character and spring, the base stays so it can be shown again.
+	const toggle = document.createElement('button');
+	toggle.type = 'button';
+	toggle.className = 'standee-toggle';
+	toggle.setAttribute('aria-label', '切换立牌显示');
+	toggle.setAttribute('aria-pressed', 'true');
+	toggle.title = '隐藏立牌';
+	toggle.innerHTML = '<svg aria-hidden="true"><use href="#i-eye-off"></use></svg>';
+	bedEl.appendChild(toggle);
+
+	let hidden = false;
+	const onToggle = () => {
+		hidden = !hidden;
+		box.classList.toggle('is-hidden', hidden);
+		toggle.setAttribute('aria-pressed', String(!hidden));
+		toggle.title = hidden ? '显示立牌' : '隐藏立牌';
+		toggle.querySelector('use')!.setAttribute('href', hidden ? '#i-eye' : '#i-eye-off');
+		if (hidden) {
+			running = false;
+		} else {
+			start();
+		}
+	};
+	toggle.addEventListener('click', onToggle);
+
 	draw();
 	start();
 
 	return () => {
 		running = false;
 		characterEl.removeEventListener('pointerdown', onPointerDown);
+		toggle.removeEventListener('click', onToggle);
 		box.innerHTML = '';
 	};
 }

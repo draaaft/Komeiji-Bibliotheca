@@ -4,6 +4,8 @@ import IconSprite from '../components/IconSprite.astro';
 import Outline from '../components/Outline.astro';
 import { loadLibrary, type OutlineItem } from '../lib/docs';
 import { site, toContentPath, withBase } from '../lib/site';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/jetbrains-mono';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 
@@ -86,12 +88,6 @@ const pageTab: Required<Tab> = tab
 		<meta name="twitter:image" content={ogImage.href} />
 		<title>{documentTitle}</title>
 		<link rel="icon" href={withBase('/favicon.ico')} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
-			rel="stylesheet"
-		/>
 	</head>
 	<body>
 		<IconSprite />
@@ -224,7 +220,7 @@ const pageTab: Required<Tab> = tab
 					</div>
 				</div>
 
-				<div class="standee" style={`--standee-image:url(${withBase('/koishi-standee.png')})`} aria-hidden="true"></div>
+				<div class="standee" style={`--standee-image:url(${withBase('/koishi-standee.png')})`}></div>
 			</main>
 		</div>
 
