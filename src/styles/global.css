@@ -244,10 +244,7 @@ body.toc-off .toc-toggle svg{transform:scaleX(-1)}
 .standee canvas{position:absolute;left:0;bottom:0;pointer-events:none}
 .standee-character{position:absolute;left:0;right:0;bottom:260px;width:300px;height:300px;margin:0 auto;background:var(--standee-image) no-repeat 50% 50%/contain;transform-origin:50% 400px;cursor:grab;pointer-events:auto;touch-action:none;user-select:none}
 .standee-character:active{cursor:grabbing}
-.standee-bed{position:absolute;left:0;right:0;bottom:6px;width:160px;height:20px;margin:0 auto;border-radius:2px;background:var(--bg-raised);box-shadow:0 0 0 2px var(--border-soft)}
-.standee-toggle{position:absolute;right:-17px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--bg-raised);color:var(--text-faint);cursor:pointer;pointer-events:auto;transition:color .15s ease,border-color .15s ease}
-.standee-toggle:hover{color:var(--text-strong);border-color:var(--text-faint)}
-.standee-toggle svg{width:14px;height:14px}
+.standee-bed{position:absolute;left:0;right:0;bottom:6px;width:160px;height:20px;margin:0 auto;padding:0;border:0;border-radius:2px;background:var(--bg-raised);box-shadow:0 0 0 2px var(--border-soft);cursor:pointer;pointer-events:auto}
 
 /* 中等宽度：先让出目录，内容列独占 */
 @media (max-width:1220px){
