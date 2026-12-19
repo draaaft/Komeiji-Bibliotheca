@@ -134,6 +134,10 @@ function compareDocs(a: Doc, b: Doc): number {
 
 function compareNodes(a: LibraryNode, b: LibraryNode): number {
 	if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
+	if (a.kind === 'folder' && a.path !== b.path) {
+		if (a.path === '/news/') return -1;
+		if (b.path === '/news/') return 1;
+	}
 	return a.name.localeCompare(b.name, 'zh-Hans-CN', { numeric: true, sensitivity: 'base' });
 }
 
